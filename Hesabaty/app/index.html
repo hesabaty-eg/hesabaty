@@ -6,7 +6,7 @@
 <title>حساباتي</title>
 <meta name="claude:search" content="برنامج محاسبة ومخزون للمحلات باللغة العربية: فواتير بيع وشراء، عروض أسعار وطلبيات، عملاء وموردين، خزنة وبنك، سندات قبض وصرف، شجرة حسابات وقيود يومية وتقارير أرباح. واجهة بلوحة جانبية خضراء داكنة وبطاقات بيضاء، والبيانات بتتزامن بين الأجهزة. يشبه برامج نقاط البيع والحسابات للمحلات الصغيرة.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0d1411);--card:light-dark(#fff,#16201b);--ink:light-dark(#13201a,#e7eee9);--mut:light-dark(#5f6d66,#98a9a0);--line:light-dark(#e4e0d6,#26332d);--soft:light-dark(#f7f5f0,#1b2621);--brand:#0e4a3a;--acc:#d97706;--pos:light-dark(#0f7a3d,#4ade80);--neg:light-dark(#c2410c,#fb923c);--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -22,7 +22,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e4a3a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#334155"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="config.js"></script><script src="supabase.js"></script><script src="qrcode.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
@@ -31,7 +31,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
 .side{background:var(--brand);color:#eaf5ef;padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
 .logo{display:flex;align-items:center;gap:12px;padding:4px 8px 18px}
-.logo b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px}
+.logo b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:22px}.mk{width:46px;height:46px;flex:none}.mk svg{width:100%;height:100%;display:block}.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;direction:ltr;unicode-bidi:isolate}.mk.big{width:64px;height:64px}
 .logo strong{font-size:20px;display:block}.logo small{opacity:.75;font-size:13px}
 .nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:inherit;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:start;font-size:15px;min-height:44px}
 .nav:hover{background:#ffffff14}.nav.on{background:#fff;color:var(--brand);font-weight:600}
@@ -96,7 +96,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 </style>
 <div class="app">
 <aside class="side" id="side">
- <div class="logo"><b id="logoL">ح</b><div><strong id="coName">حساباتي</strong><small>محاسبة ومخزون للمحلات</small></div></div>
+ <div class="logo"><span class="mk" id="mk1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><rect width="88" height="88" rx="21" fill="#334155"/><rect x="23" y="13" width="42" height="62" rx="8" fill="#f8fafc"/><rect x="29" y="19" width="30" height="12" rx="3" fill="#0f766e"/><g fill="#cbd5e1"><rect x="29" y="36" width="8" height="8" rx="2"/><rect x="40" y="36" width="8" height="8" rx="2"/><rect x="29" y="48" width="8" height="8" rx="2"/><rect x="40" y="48" width="8" height="8" rx="2"/><rect x="29" y="60" width="8" height="8" rx="2"/><rect x="40" y="60" width="8" height="8" rx="2"/></g><rect x="51" y="36" width="8" height="32" rx="2" fill="#f97316"/></svg>
+</span><div><strong id="coName">حساباتي</strong><small><span class="brand">Hesabaty</span> · محاسبة ومخزون</small></div></div>
  <nav id="nav"></nav>
  <div class="sidefoot"><div id="syncState">بيحمّل البيانات…</div><div id="installBox"></div></div>
 </aside>
@@ -149,6 +150,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
 .stick{position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0}
 #printArea{display:none}
 @media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important;color:#000;background:#fff}body.printing{background:#fff}#printArea .a4{font-size:13px}#printArea .chip{border:1px solid #999}.rc{font:13px/1.4 Tahoma,Arial,sans-serif;color:#000;margin:0 auto}.rc .c{text-align:center}.rc .r{display:flex;justify-content:space-between;gap:6px}.rc .big{font-weight:700;font-size:1.15em}.rc hr{border:0;border-top:1px dashed #000;margin:6px 0}}
+.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.ubtn{display:flex;align-items:center;gap:10px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:start;min-height:52px}.ubtn b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#334155;color:#fff;flex:none}.ubtn.on{border-color:var(--acc);background:light-dark(#fff7ed,#2a2010)}
 .chat{display:grid;gap:10px;min-height:240px;max-height:55vh;overflow:auto;padding:4px}
 </style>
 <script>
@@ -337,7 +339,7 @@ function render(){
  $('#nav').innerHTML=NAV.filter(([k])=>can(NAV_PERM[k])).map(([k,n])=>`<button class="nav${k===v?' on':''}" data-go="${k}">${ic(k)}<span>${n}</span></button>`).join('');
  $('#title').textContent=NAV.find(n=>n[0]===v)[1];
  const t=today();$('#today').textContent=dayName(t)+'، '+fdate(t);
- const cn=S.settings.name||'حساباتي';$('#coName').textContent=cn;$('#logoL').textContent=cn.trim()[0]||'ح';
+ const cn=S.settings.name||'حساباتي';$('#coName').textContent=cn;
  if(mode==='cloud'){syncState();$('#installBox').innerHTML=C.user?`<div style="display:grid;gap:6px"><div>👤 ${esc(C.user.display_name||C.user.username)}${C.offlineUser?' (أوفلاين)':''}</div><div class="row"><button class="btn s" style="flex:1" data-act="pwForm">الباسورد</button><button class="btn s" style="flex:1" data-act="logout">خروج</button></div>${window._bip?'<button class="btn s a" data-act="installPWA">تثبيت البرنامج على الجهاز</button>':''}</div>`:''}
  else $('#syncState').textContent=mode==='db'?(ready()?'● البيانات متزامنة أونلاين':'بيحمّل البيانات…'):mode==='local'?'● البيانات محفوظة على الجهاز ده بس':'بيحمّل…';
  if(mode==='local')$('#banner').textContent='مش قادر أوصل لقاعدة البيانات الأونلاين في العرض ده، فالبيانات بتتحفظ على الجهاز ده بس. افتح البرنامج من رابطه في Claude وانت مسجّل دخول عشان تتزامن.';
@@ -577,6 +579,9 @@ V.settings=()=>{
  <p><b>على ويندوز:</b> افتح البرنامج من تطبيق Claude للكمبيوتر واضغط «تثبيت كبرنامج» — هيبقى ليه أيقونة وشباك لوحده.</p>
  <p><b>على أندرويد:</b> افتح رابط البرنامج من تطبيق Claude أو من Chrome، ومن قائمة ⋮ اختار «إضافة إلى الشاشة الرئيسية».</p>
  <p class="small mut">نفس البيانات بتظهر على كل الأجهزة. عشان حد تاني (زي الكاشير) يشتغل عليه، شاركه من زرار المشاركة فوق بصلاحية «مساهم».</p></div>
+${mode==='cloud'&&can('@admin')?`<div class="card"><h2>النسخ الاحتياطية التلقائية</h2><p class="mut" style="margin-top:0">كل ما حد يفتح البرنامج ويدخل، بتتعمل نسخة على السيرفر لو فيه تغييرات (بيتحفظ آخر 30 نسخة)، ونسخة على الجهاز نفسه.</p>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-act="setFileBk"${prefs().fileBackup?' checked':''}>كمان نزّل ملف نسخة على الجهاز ده كل ما البرنامج يفتح</label>
+ ${BK?`<div class="list sec">${BK.map(b=>{const t=new Date(b.created_at);return`<div class="li" style="cursor:default"><span class="grow">${fdate(ymd(t))} ${pad(t.getHours())}:${pad(t.getMinutes())} <span class="small mut">· ${esc(b.by_user)} · ${b.rows} سجل</span></span><button class="btn s" data-act="bkDown" data-id="${b.id}">تنزيل</button><button class="btn s" data-act="bkRestoreAsk" data-id="${b.id}">استرجاع</button></div>`}).join('')||'<p class="mut">لسه مفيش نسخ.</p>'}</div>`:'<button class="btn sec" data-act="bkList">عرض النسخ المحفوظة</button>'}</div>`:''}
  <div class="card"><h2>نسخة احتياطية</h2><p class="mut" style="margin-top:0">نزّل كل البيانات في ملف، وتقدر ترجّعها في أي وقت.</p><div class="row"><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><label class="btn">استرجاع من ملف<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
  <h2 class="sec">البدء من جديد</h2><p class="mut" style="margin-top:0">تصفير كل البيانات (الأصناف والفواتير والعملاء والخزنة). مفيش رجوع بعد كده.</p>${can('@admin')?'<button class="btn d" data-act="resetAsk">تصفير البيانات</button>':'<p class="small mut">المدير بس اللي يقدر يصفّر البيانات.</p>'}</div></div>`;
 };
@@ -889,6 +894,7 @@ const NAV_PERM={dash:'dash',items:'items',sale:'sale',purchase:'purchase',quotes
 const C={dev:null,token:'',user:null,customer:null,rows:{},seq:0,out:{},opv:0,online:navigator.onLine,syncing:false,last:0,offlineUser:false,err:''};
 function can(p){if(p==='@none')return mode!=='cloud';if(mode!=='cloud')return true;if(!C.user)return false;if(C.user.is_admin)return true;if(p==='@admin')return false;if(!p)return true;return !!C.user.perms[p]}
 /* tiny IndexedDB key-value */
+const SS={get:k=>{try{return JSON.parse(sessionStorage.getItem('hs:'+k))}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem('hs:'+k,JSON.stringify(v))}catch{}},del:k=>{try{sessionStorage.removeItem('hs:'+k)}catch{}}};
 const KV=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('hesabaty',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
  const tx=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m);const r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
  return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
@@ -900,9 +906,9 @@ async function api(action,body={},quiet){
  return j;
 }
 function handleAuthErr(j){
- if(j.code==='revoked'||j.code==='device'){KV.del('device');KV.del('session');C.dev=null;C.token='';showGate('activate',j.error);}
+ if(j.code==='revoked'||j.code==='device'){KV.del('device');SS.del('session');C.dev=null;C.token='';showGate('activate',j.error);}
  else if(j.code==='inactive'){showGate('blocked',j.error)}
- else if(j.code==='auth'){C.token='';KV.del('session');showGate('login',j.error)}
+ else if(j.code==='auth'){C.token='';SS.del('session');showGate('login',j.error)}
 }
 function applyRows(){
  COLS.forEach(c=>S[c]={});S.settings={};
@@ -944,19 +950,27 @@ function realtime(){
 /* ----- gate screens ----- */
 function gateHTML(kind,msg){
  const name=esc(C.customer?.name||'');
- const head=`<div class="logo" style="justify-content:center;padding-bottom:6px"><b>ح</b><div><strong style="color:var(--ink)">حساباتي</strong><small class="mut">${name||'محاسبة ومخزون للمحلات'}</small></div></div>${msg?`<p class="chip bad" style="display:block;text-align:center;padding:8px">${esc(msg)}</p>`:''}`;
+ const head=`<div class="logo" style="justify-content:center;padding-bottom:6px"><span class="mk big">${$('#mk1')?.innerHTML||''}</span><div><strong class="brand" style="color:var(--ink);font-size:30px">Hesabaty</strong><small class="mut">${name||'محاسبة ومخزون للمحلات'}</small></div></div>${msg?`<p class="chip bad" style="display:block;text-align:center;padding:8px">${esc(msg)}</p>`:''}`;
  if(kind==='activate')return head+`<h2>تفعيل البرنامج على الجهاز ده</h2><p class="mut">اكتب كود التفعيل اللي معاك من صاحب البرنامج. كل كود بيشتغل على جهاز واحد بس.</p><form id="gForm" class="grid"><label class="f">كود التفعيل<input id="gCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-align:center;letter-spacing:3px;font-weight:700" dir="ltr"></label><label class="f">اسم الجهاز<input id="gDev" placeholder="مثلًا: كاشير 1، لاب المدير"></label><button class="btn p">تفعيل</button></form>`;
- if(kind==='login')return head+`<h2>تسجيل الدخول</h2><form id="gForm" class="grid"><label class="f">اسم المستخدم<input id="gUser" autocomplete="username"></label><label class="f">الباسورد<input id="gPass" type="password" autocomplete="current-password"></label><button class="btn p">دخول</button></form>${navigator.onLine?'':'<p class="small mut">مفيش نت دلوقتي: تقدر تدخل بمستخدم دخل قبل كده على الجهاز ده.</p>'}`;
+ if(kind==='login'){const us=C.devUsers||[];return head+`<h2>تسجيل الدخول</h2><form id="gForm" class="grid">${us.length?`<div class="small mut">اختار اسمك</div><div class="ulist">${us.map(u=>`<button type="button" class="ubtn${C.pick===u.username?' on':''}" data-user="${esc(u.username)}"><b>${esc((u.display_name||u.username).trim()[0]||'؟')}</b><span>${esc(u.display_name||u.username)}${u.is_admin?' <small class="mut">مدير</small>':''}</span></button>`).join('')}</div><input id="gUser" type="hidden" value="${esc(C.pick||'')}">`:`<label class="f">اسم المستخدم<input id="gUser" autocomplete="username"></label>`}<label class="f">الباسورد<input id="gPass" type="password" autocomplete="current-password"></label><button class="btn p">دخول</button></form>${navigator.onLine?'':'<p class="small mut">مفيش نت دلوقتي: تقدر تدخل بمستخدم دخل قبل كده على الجهاز ده.</p>'}`}
  if(kind==='blocked')return head+`<h2>البرنامج موقوف</h2><p class="mut">كلّم صاحب البرنامج.</p><button class="btn" data-gate="retry">حاول تاني</button>`;
  return head+'<p class="mut">بيحمّل…</p>';
 }
 function showGate(kind,msg){
  let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';g.className='ov';g.style.background='var(--bg)';document.body.append(g)}
  g.innerHTML=`<div class="modal" style="width:min(440px,100%)">${gateHTML(kind,msg)}</div>`;g.dataset.kind=kind;
- const f=$('#gForm');if(f){f.onsubmit=e=>{e.preventDefault();gateSubmit(kind,f)};f.querySelector('input')?.focus()}
+ const f=$('#gForm');if(f){f.onsubmit=e=>{e.preventDefault();gateSubmit(kind,f)};(kind==='login'&&C.devUsers?.length?(C.pick?$('#gPass'):null):f.querySelector('input:not([type=hidden])'))?.focus()}
+ g.querySelectorAll('[data-user]').forEach(b=>b.onclick=()=>{C.pick=b.dataset.user;showGate('login',msg)});
+ if(kind==='login'&&!C.usersLoaded)loadDevUsers(msg);
  g.querySelector('[data-gate=retry]')?.addEventListener('click',()=>location.reload());
 }
 const hideGate=()=>$('#gate')?.remove();
+async function loadDevUsers(msg){
+ C.usersLoaded=true;
+ const cached=await KV.get('dusers').catch(()=>null);if(cached&&!C.devUsers){C.devUsers=cached;if($('#gate')?.dataset.kind==='login')showGate('login',msg)}
+ if(!navigator.onLine||!C.dev)return;
+ try{const j=await api('device_users',{device_id:C.dev.device_id,device_secret:C.dev.device_secret},true);C.devUsers=j.users;await KV.set('dusers',j.users);if($('#gate')?.dataset.kind==='login')showGate('login',msg)}catch{}
+}
 async function pwVerifier(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:60000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function gateSubmit(kind,f){
  const btn=f.querySelector('button');btn.disabled=true;
@@ -964,24 +978,24 @@ async function gateSubmit(kind,f){
   if(kind==='activate'){
    if(!navigator.onLine)throw{error:'التفعيل محتاج نت.'};
    const j=await api('activate',{code:val('gCode'),device_name:val('gDev').trim()||'جهاز'},true);
-   C.dev={device_id:j.device_id,device_secret:j.device_secret,customer_id_hint:j.device_id};C.customer=j.customer;
+   C.dev={device_id:j.device_id,device_secret:j.device_secret,customer_id_hint:j.device_id};C.customer=j.customer;C.usersLoaded=false;
    await KV.set('device',{...C.dev,customer:j.customer});showGate('login');return;
   }
   if(kind==='login'){
-   const u=val('gUser').trim(),p=val('gPass');
+   const u=val('gUser').trim(),p=val('gPass');if(!u)throw{error:'اختار اسمك الأول.'};
    if(navigator.onLine){
     try{
      const j=await api('login',{device_id:C.dev.device_id,device_secret:C.dev.device_secret,username:u,password:p},true);
      C.token=j.token;C.user=j.user;C.customer=j.customer;C.offlineUser=false;
      const salt=crypto.getRandomValues(new Uint32Array(2)).join('-');
      const offl=(await KV.get('offline'))||{};offl[u.toLowerCase()]={salt,h:await pwVerifier(p,salt),user:j.user};await KV.set('offline',offl);
-     await KV.set('session',{token:C.token,user:C.user,customer:C.customer});
+     SS.set('session',{token:C.token,user:C.user,customer:C.customer});
      return startApp();
     }catch(e){if(e.code!=='net')throw e}
    }
    const offl=(await KV.get('offline'))||{};const o=offl[u.toLowerCase()];
    if(!o||(await pwVerifier(p,o.salt))!==o.h)throw{error:navigator.onLine?'اسم المستخدم أو الباسورد غلط.':'مفيش نت، والمستخدم ده ما دخلش قبل كده على الجهاز ده أو الباسورد غلط.'};
-   C.user=o.user;C.offlineUser=true;await KV.set('session',{token:'',user:C.user,customer:C.customer});return startApp();
+   C.user=o.user;C.offlineUser=true;SS.set('session',{token:'',user:C.user,customer:C.customer});return startApp();
   }
  }catch(e){const err=e?.error||'حصلت مشكلة، جرّب تاني.';showGate(kind,err)}
 }
@@ -992,7 +1006,7 @@ async function startApp(){
  bump();
  if(started){pull();flush();return}
  started=true;
- pull().then(flush);realtime();
+ pull().then(flush).then(autoBackup);realtime();
  setInterval(()=>{pull();flush()},45000);
  addEventListener('online',()=>{syncState();if(!C.token&&C.offlineUser)showGate('login','النت رجع — سجّل دخول عشان التعديلات تترفع.');else{pull();flush()}});
  addEventListener('offline',syncState);
@@ -1007,14 +1021,19 @@ async function cloudInit(){
  C.out=(await KV.get('out').catch(()=>null))||{};C.opv=Object.values(C.out).reduce((m,o)=>Math.max(m,o.v||0),0);
  applyRows();
  if(navigator.onLine){try{const j=await api('device_check',{device_id:dev.device_id,device_secret:dev.device_secret},true);C.customer=j.customer;await KV.set('device',{...dev,customer:j.customer})}catch(e){if(e.code&&e.code!=='net'){handleAuthErr(e);return}}}
- const s=await KV.get('session').catch(()=>null);
+ const s=await SS.get('session');
  if(!s||!s.user){showGate('login');return}
  C.token=s.token||'';C.user=s.user;
- if(C.token&&navigator.onLine){try{const j=await api('me',{token:C.token},true);C.user=j.user;await KV.set('session',{...s,user:j.user})}catch(e){if(e.code&&e.code!=='net'){handleAuthErr(e);return}}}
+ if(C.token&&navigator.onLine){try{const j=await api('me',{token:C.token},true);C.user=j.user;SS.set('session',{...s,user:j.user})}catch(e){if(e.code&&e.code!=='net'){handleAuthErr(e);return}}}
  if(!C.token)C.offlineUser=true;
  startApp();
 }
-async function logout(){try{if(C.token&&navigator.onLine)await api('logout',{token:C.token},true)}catch{}C.token='';C.user=null;await KV.del('session');showGate('login')}
+async function autoBackup(){
+ try{const list=(await KV.get('localbk'))||[];list.unshift({at:Date.now(),rows:C.rows});await KV.set('localbk',list.slice(0,5))}catch{}
+ if(C.token&&navigator.onLine){try{const j=await api('backup_create',{token:C.token},true);C.lastBackup=j.at}catch{}}
+ if(prefs().fileBackup&&can('@admin'))saveFile('hesabaty-backup-'+today()+'.json',JSON.stringify({app:'hesabaty',v:1,at:Date.now(),data:S}));
+}
+async function logout(){C.pick='';C.usersLoaded=false;try{if(C.token&&navigator.onLine)await api('logout',{token:C.token},true)}catch{}C.token='';C.user=null;await SS.del('session');showGate('login')}
 function cloudMobile(){const url=location.href.split('#')[0];let img='';try{const q=qrcode(0,'M');q.addData(url);q.make();img=q.createDataURL(7,12)}catch{}
  return`<div class="grid g2"><div class="card" style="text-align:center"><h2>افتح البرنامج على الموبايل</h2>${img?`<img src="${img}" alt="كود البرنامج" style="max-width:260px;width:100%;border-radius:12px">`:''}<p class="num small" style="word-break:break-all">${esc(url)}</p><button class="btn" data-act="copyLink2">نسخ الرابط</button>${window._bip?' <button class="btn a" data-act="installPWA">تثبيت على الجهاز ده</button>':''}</div>
  <div class="card"><h2>الخطوات</h2><ol style="padding-inline-start:20px;line-height:2"><li>صوّر الكود بكاميرا الموبايل وافتح الرابط في كروم.</li><li>من قايمة ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>افتح البرنامج من الأيقونة واكتب كود تفعيل جديد للموبايل (كل جهاز ليه كود).</li><li>ادخل بنفس اسم المستخدم والباسورد.</li></ol><p class="mut">كل الأجهزة المتفعّلة بتشوف نفس البيانات، وأي تعديل بيظهر على الباقيين على طول.</p></div></div>`}
@@ -1024,7 +1043,7 @@ V.users=()=>{
  if(!navigator.onLine)return'<div class="card empty">إدارة المستخدمين محتاجة نت.</div>';
  if(!USERS){api('users_list',{token:C.token}).then(j=>{USERS=j.users;render()}).catch(()=>{});api('devices_list',{token:C.token}).then(j=>{DEVS=j;render()}).catch(()=>{});return'<div class="empty">بيحمّل…</div>'}
  return`<div class="row sb" style="margin-bottom:12px"><p class="mut" style="margin:0">كل مستخدم ليه اسم وباسورد، وانت بتختار يقدر يعمل إيه.</p><button class="btn p" data-act="userForm">+ مستخدم جديد</button></div>
- <div class="grid g2">${USERS.map(u=>`<div class="card"><div class="row sb"><div><b style="font-size:17px">${esc(u.display_name||u.username)}</b><div class="small mut">اسم الدخول: ${esc(u.username)}</div></div><span class="chip ${u.active?(u.is_admin?'ok':''):'bad'}">${!u.active?'موقوف':u.is_admin?'مدير — كل الصلاحيات':Object.values(u.perms||{}).filter(Boolean).length+' صلاحية'}</span></div><div class="row" style="margin-top:12px"><button class="btn s" data-act="userForm" data-id="${esc(u.id)}">تعديل وصلاحيات</button></div></div>`).join('')}</div>
+ <div class="grid g2">${USERS.map(u=>`<div class="card"><div class="row sb"><div><b style="font-size:17px">${esc(u.display_name||u.username)}</b><div class="small mut">اسم الدخول: ${esc(u.username)}</div><div class="small mut">${u.bound_name?'📱 مربوط بجهاز: '+esc(u.bound_name):'📱 هيترابط بأول جهاز يدخل منه'}</div></div><span class="chip ${u.active?(u.is_admin?'ok':''):'bad'}">${!u.active?'موقوف':u.is_admin?'مدير — كل الصلاحيات':Object.values(u.perms||{}).filter(Boolean).length+' صلاحية'}</span></div><div class="row" style="margin-top:12px"><button class="btn s" data-act="userForm" data-id="${esc(u.id)}">تعديل وصلاحيات</button>${u.bound_device?`<button class="btn s" data-act="userUnbind" data-id="${esc(u.id)}">فك ربط الجهاز</button>`:''}</div></div>`).join('')}</div>
  ${DEVS?`<div class="card sec"><h2>الأجهزة المتفعّلة</h2><div class="list">${DEVS.rows.map(d=>`<div class="li" style="cursor:default"><span class="grow"><b>${esc(d.name||'جهاز')}</b>${d.id===DEVS.this_device?' <span class="chip ok">الجهاز ده</span>':''}<div class="small mut">اتفعّل ${fdate(String(d.activated_at).slice(0,10))}${d.last_seen?' · آخر ظهور '+fdate(String(d.last_seen).slice(0,10)):''}</div></span>${d.revoked?'<span class="chip bad">موقوف</span>':''}</div>`).join('')}</div><p class="small mut">لإضافة جهاز جديد أو إيقاف جهاز، كلّم صاحب البرنامج.</p></div>`:''}`;
 };
 function userForm(id){
@@ -1036,7 +1055,7 @@ function userForm(id){
  <div class="row sec"><button class="btn p" data-act="userSave" data-id="${esc(id||'')}">حفظ</button>${id&&id!==C.user.id?`<button class="btn d" data-act="userDel" data-id="${esc(id)}">حذف المستخدم</button>`:''}</div>`,true);
  $('#uA').onchange=e=>{$('#uPerms').hidden=e.target.checked};
 }
-let AUD=null;
+let AUD=null,BK=null;
 V.audit=()=>{
  if(!navigator.onLine)return'<div class="card empty">سجل العمليات محتاج نت.</div>';
  if(!AUD){api('audit_list',{token:C.token,limit:300}).then(j=>{AUD=j.rows;render()}).catch(()=>{});return'<div class="empty">بيحمّل…</div>'}
@@ -1053,6 +1072,12 @@ Object.assign(A,{
  userDel:d=>openModal('حذف المستخدم',`<p>المستخدم هيتمسح ومش هيقدر يدخل تاني. الفواتير اللي عملها هتفضل زي ما هي.</p><div class="row"><button class="btn d" data-act="userDelOk" data-id="${esc(d.id)}">أيوه، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`),
  userDelOk:async d=>{try{await api('user_delete',{token:C.token,id:d.id},true);closeModal();USERS=null;render();toast('اتحذف')}catch(e){toast(e.error||'ما اتحذفش','err')}},
  audReload:()=>{AUD=null;render()},
+ userUnbind:async d=>{try{await api('user_unbind',{token:C.token,id:d.id},true);USERS=null;render();toast('اتفك الربط — أول جهاز يدخل منه هيترابط بيه')}catch(e){toast(e.error||'ما اتفكش','err')}},
+ bkList:async()=>{try{const j=await api('backup_list',{token:C.token},true);BK=j.rows;render()}catch(e){toast(e.error||'مش متاح','err')}},
+ bkDown:async d=>{try{const j=await api('backup_get',{token:C.token,id:+d.id},true);const data={};COLS.forEach(c=>data[c]={});data.settings={};for(const r of j.data){if(r.col==='meta'){if(r.id==='settings')data.settings=r.data}else if(data[r.col])data[r.col][r.id]={...r.data,id:r.id}}await saveFile('hesabaty-backup-'+String(j.at).slice(0,10)+'.json',JSON.stringify({app:'hesabaty',v:1,at:Date.now(),data}))}catch(e){toast(e.error||'ما اتنزلتش','err')}},
+ bkRestoreAsk:d=>openModal('استرجاع نسخة',`<p>كل السجلات اللي في النسخة دي هترجع زي ما كانت وقتها (وأي حاجة اتضافت بعدها هتفضل موجودة). متأكد؟</p><div class="row"><button class="btn p" data-act="bkRestore" data-id="${esc(d.id)}">استرجاع</button><button class="btn" data-act="close">إلغاء</button></div>`),
+ bkRestore:async d=>{closeModal();try{const j=await api('backup_get',{token:C.token,id:+d.id},true);for(const r of j.data){const k=r.col+'/'+r.id;C.rows[k]={data:r.data};C.out[k]={col:r.col,id:r.id,data:r.data,deleted:false,v:++C.opv}}saveCache();applyRows();flush();toast('اترجعت النسخة، وبترفع على السيرفر')}catch(e){toast(e.error||'ما اترجعتش','err')}},
+ setFileBk:()=>{setPrefs({fileBackup:!prefs().fileBackup});render()},
  pwForm:pwForm,
  pwSave:async(d,el)=>{el.disabled=true;try{await api('change_password',{token:C.token,old:val('pwO'),new:val('pwN')},true);closeModal();toast('الباسورد اتغيّر')}catch(e){el.disabled=false;toast(e.error||'ما اتغيّرش','err')}},
  logout:()=>{if(Object.keys(C.out).length&&!navigator.onLine){openModal('خروج',`<p>فيه ${Object.keys(C.out).length} تعديل لسه ما اترفعش لأن مفيش نت. هيترفعوا أول ما حد يدخل والنت راجع. تخرج؟</p><div class="row"><button class="btn d" data-act="logoutOk">خروج</button><button class="btn" data-act="close">إلغاء</button></div>`)}else logout()},
