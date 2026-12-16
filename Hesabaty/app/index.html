@@ -353,7 +353,7 @@ const V={};
 const stat=(l,v,cls='',sub='')=>`<div class="tile"><small>${l}</small><b class="num ${cls}">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
 const pill=(on,act,txt,extra='')=>`<button class="tab${on?' on':''}" data-act="${act}" ${extra}>${txt}</button>`;
 const adjVal=d=>r2((d.lines||[]).reduce((s,l)=>s+num(l.diff)*num(l.cost),0));
-function docRow(d){const T=d.kind==='adj'?{total:adjVal(d)}:totals(d);const[s,c]=docStatus(d);const sign=d.kind==='sale'||d.kind==='pret'?'+':d.kind==='purchase'||d.kind==='sret'?'−':'';const sc=sign==='+'?'pos':sign==='−'?'neg':'';return`<button class="li" data-act="viewDoc" data-id="${esc(d.id)}"><div class="grow"><b>${SHORT[d.kind]} #${d.no} — ${esc(d.kind==='adj'?(d.note||'جرد'):d.partyId?acctName('p:'+d.partyId):'عميل نقدي')}</b><div class="small mut">${fdate(d.date)}</div></div><span class="chip ${c}">${s}</span><b class="num ${sc}">${sign}${nf(T.total)} ${esc(cur())}</b></button>`}
+function docRow(d){const T=d.kind==='adj'?{total:adjVal(d)}:totals(d);const[s,c]=docStatus(d);const sign=d.kind==='sale'||d.kind==='pret'?'+':d.kind==='purchase'||d.kind==='sret'?'−':'';const sc=sign==='+'?'pos':sign==='−'?'neg':'';const row=`<button class="li" data-act="viewDoc" data-id="${esc(d.id)}"><div class="grow"><b>${SHORT[d.kind]} #${d.no} — ${esc(d.kind==='adj'?(d.note||'جرد'):d.partyId?acctName('p:'+d.partyId):'عميل نقدي')}</b><div class="small mut">${fdate(d.date)}</div></div><span class="chip ${c}">${s}</span><b class="num ${sc}">${sign}${nf(T.total)} ${esc(cur())}</b></button>`;return d.kind==='adj'?row:`<div style="display:flex;gap:6px;align-items:stretch">${row.replace('class="li"','class="li" style="flex:1;min-width:0"')}<button class="btn s" data-act="printDoc" data-id="${esc(d.id)}" title="طباعة" aria-label="طباعة" style="padding:0 14px;font-size:18px">🖨</button></div>`}
 
 V.dash=()=>{
  if(!ready())return'<div class="empty">بيحمّل البيانات…</div>';
@@ -430,7 +430,7 @@ function editor(){
    ${num(d.extra)&&!ret?`<label class="f">حساب المبلغ الإضافي<select data-f="extraAcct">${opts(isS?revAccts():expAccts(),d.extraAcct)}</select></label>`:''}
    <div class="row grand"><span>الإجمالي النهائي</span><span class="num" id="tTot"></span></div>
    <label class="f">ملاحظات<input data-f="note" value="${esc(d.note)}"></label>
-   <button class="btn p" style="min-height:52px;font-size:17px" data-act="saveDoc">حفظ ${KIND[k]}</button>
+   <button class="btn p" style="min-height:52px;font-size:17px" data-act="saveDoc">حفظ ${KIND[k]}</button>${k==='adj'?'':`<button class="btn a" style="min-height:48px;font-size:16px" data-act="saveDoc" data-print="1">🖨 حفظ وطباعة</button>`}
   </div>
  </div></div>`;
 }
@@ -819,7 +819,7 @@ const A={
   if(e.payMode==='full')doc.due='';
   el.disabled=true;try{const s=await put('docs',doc);
    if(e.fromId&&S.docs[e.fromId])await put('docs',{...S.docs[e.fromId],converted:s.id});
-   ED=newDraft(k);UI.search='';render();viewDoc(s.id);if(prefs().auto&&(k==='sale'||k==='sret'))setTimeout(()=>printDoc(s.id),300);toast('اتحفظت '+KIND[k]+' #'+s.no)}catch{el.disabled=false}
+   ED=newDraft(k);UI.search='';render();viewDoc(s.id);if(d.print||(prefs().auto&&(k==='sale'||k==='sret')))setTimeout(()=>printDoc(s.id),300);toast('اتحفظت '+KIND[k]+' #'+s.no)}catch{el.disabled=false}
  },
  editDoc:d=>{const x=S.docs[d.id];ED=JSON.parse(JSON.stringify(x));closeModal();const r=ROUTE[x.kind];UI.tab[x.kind]='new';if(route()!==r)location.hash=r;else render()},
  delDocAsk:d=>{const x=S.docs[d.id];openModal('حذف '+KIND[x.kind]+' #'+x.no,`<p>الفاتورة هتتمسح وأثرها على المخزون والخزنة والأرصدة هيتشال. مفيش رجوع.</p><div class="row"><button class="btn d" data-act="delDoc" data-id="${esc(d.id)}">أيوه، احذف</button><button class="btn" data-act="close">إلغاء</button></div>`)},
@@ -952,7 +952,7 @@ function gateHTML(kind,msg){
  const name=esc(C.customer?.name||'');
  const head=`<div class="logo" style="justify-content:center;padding-bottom:6px"><span class="mk big">${$('#mk1')?.innerHTML||''}</span><div><strong class="brand" style="color:var(--ink);font-size:30px">Hesabaty</strong><small class="mut">${name||'محاسبة ومخزون للمحلات'}</small></div></div>${msg?`<p class="chip bad" style="display:block;text-align:center;padding:8px">${esc(msg)}</p>`:''}`;
  if(kind==='activate')return head+`<h2>تفعيل البرنامج على الجهاز ده</h2><p class="mut">اكتب كود التفعيل اللي معاك من صاحب البرنامج. كل كود بيشتغل على جهاز واحد بس.</p><form id="gForm" class="grid"><label class="f">كود التفعيل<input id="gCode" value="${esc(C.urlCode||'')}" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-align:center;letter-spacing:3px;font-weight:700" dir="ltr"></label><label class="f">اسم الجهاز<input id="gDev" placeholder="مثلًا: كاشير 1، لاب المدير"></label><button class="btn p">تفعيل</button></form>`;
- if(kind==='login'){const us=C.devUsers||[];return head+`<h2>تسجيل الدخول</h2><form id="gForm" class="grid">${us.length?`<div class="small mut">اختار اسمك</div><div class="ulist">${us.map(u=>`<button type="button" class="ubtn${C.pick===u.username?' on':''}" data-user="${esc(u.username)}"><b>${esc((u.display_name||u.username).trim()[0]||'؟')}</b><span>${esc(u.display_name||u.username)}${u.is_admin?' <small class="mut">مدير</small>':''}</span></button>`).join('')}</div><input id="gUser" type="hidden" value="${esc(C.pick||'')}">`:`<label class="f">اسم المستخدم<input id="gUser" autocomplete="username"></label>`}<label class="f">الباسورد<input id="gPass" type="password" autocomplete="current-password"></label><button class="btn p">دخول</button></form>${navigator.onLine?'':'<p class="small mut">مفيش نت دلوقتي: تقدر تدخل بمستخدم دخل قبل كده على الجهاز ده.</p>'}`}
+ if(kind==='login'){const us=C.devUsers||[];return head+`<h2>تسجيل الدخول</h2><form id="gForm" class="grid">${us.length?`<div class="small mut">اختار اسمك</div><div class="ulist">${us.map(u=>`<button type="button" class="ubtn${C.pick===u.username?' on':''}" data-user="${esc(u.username)}"><b>${esc((u.display_name||u.username).trim()[0]||'؟')}</b><span>${esc(u.display_name||u.username)}${u.is_admin?' <small class="mut">مدير</small>':''}</span></button>`).join('')}</div><input id="gUser" type="hidden" value="${esc(C.pick||'')}">`:`${C.devUsers&&!C.devUsers.length?'<div class="card" style="background:#fff7ed;border-color:#fdba74;margin:0"><b>مفيش مستخدم متاح للجهاز ده</b><div class="small" style="margin-top:6px;line-height:1.8">كل المستخدمين مربوطين بأجهزة تانية (كل مستخدم على جهاز واحد). خلّي المدير يفتح «المستخدمين والصلاحيات» على جهازه ويعمل مستخدم جديد للجهاز ده، أو يدوس «فك ربط الجهاز» لمستخدم موجود. وبعدين افتح البرنامج تاني هنا.</div></div>':''}<label class="f">اسم المستخدم<input id="gUser" autocomplete="username" autocapitalize="off" autocorrect="off"></label>`}<label class="f">الباسورد<input id="gPass" type="password" autocomplete="current-password" autocapitalize="off"></label><button class="btn p">دخول</button></form>${navigator.onLine?'':'<p class="small mut">مفيش نت دلوقتي: تقدر تدخل بمستخدم دخل قبل كده على الجهاز ده.</p>'}`}
  if(kind==='blocked')return head+`<h2>البرنامج موقوف</h2><p class="mut">كلّم صاحب البرنامج.</p><button class="btn" data-gate="retry">حاول تاني</button>`;
  return head+'<p class="mut">بيحمّل…</p>';
 }
@@ -1035,9 +1035,11 @@ async function autoBackup(){
  if(prefs().fileBackup&&can('@admin'))saveFile('hesabaty-backup-'+today()+'.json',JSON.stringify({app:'hesabaty',v:1,at:Date.now(),data:S}));
 }
 async function logout(){C.pick='';C.usersLoaded=false;try{if(C.token&&navigator.onLine)await api('logout',{token:C.token},true)}catch{}C.token='';C.user=null;await SS.del('session');showGate('login')}
-function cloudMobile(){const url=location.href.split('#')[0];let img='';try{const q=qrcode(0,'M');q.addData(url);q.make();img=q.createDataURL(7,12)}catch{}
+const ONLINE_URL='https://hesabaty-eg.github.io/hesabaty/Hesabaty/app/';
+const mobUrl=()=>location.protocol==='https:'?location.origin+location.pathname:(CFG?.appUrl||ONLINE_URL);
+function cloudMobile(){const url=mobUrl();let img='';try{const q=qrcode(0,'M');q.addData(url);q.make();img=q.createDataURL(7,12)}catch{}
  return`<div class="grid g2"><div class="card" style="text-align:center"><h2>افتح البرنامج على الموبايل</h2>${img?`<img src="${img}" alt="كود البرنامج" style="max-width:260px;width:100%;border-radius:12px">`:''}<p class="num small" style="word-break:break-all">${esc(url)}</p><button class="btn" data-act="copyLink2">نسخ الرابط</button>${window._bip?' <button class="btn a" data-act="installPWA">تثبيت على الجهاز ده</button>':''}</div>
- <div class="card"><h2>الخطوات</h2><ol style="padding-inline-start:20px;line-height:2"><li>صوّر الكود بكاميرا الموبايل وافتح الرابط في كروم.</li><li>من قايمة ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>كل جهاز جديد محتاج كود تفعيل من صاحب البرنامج. الأسهل: صاحب البرنامج يعمل الكود من «لوحة البائع» ويطلعلك كود QR، تصوّره بالموبايل فيتفعّل على طول من غير ما تكتب حاجة.</li><li>ادخل بنفس اسم المستخدم والباسورد.</li></ol><p class="mut">كل الأجهزة المتفعّلة بتشوف نفس البيانات، وأي تعديل بيظهر على الباقيين على طول.</p></div></div>`}
+ <div class="card"><h2>الخطوات</h2><ol style="padding-inline-start:20px;line-height:2"><li>صوّر الكود بكاميرا الموبايل وافتح الرابط في كروم.</li><li>من قايمة ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>كل جهاز جديد محتاج كود تفعيل من صاحب البرنامج. الأسهل: صاحب البرنامج يعمل الكود من «لوحة البائع» ويطلعلك كود QR، تصوّره بالموبايل فيتفعّل على طول من غير ما تكتب حاجة.</li><li>ادخل بـ<b>مستخدم خاص بالموبايل</b>، لأن كل مستخدم بيشتغل على جهاز واحد بس. المدير يعمله الأول من «المستخدمين والصلاحيات».</li></ol><p class="mut">كل الأجهزة المتفعّلة بتشوف نفس البيانات، وأي تعديل بيظهر على الباقيين على طول.</p></div></div>`}
 /* ----- users & audit views ----- */
 let USERS=null,DEVS=null;
 V.users=()=>{
@@ -1083,7 +1085,7 @@ Object.assign(A,{
  pwSave:async(d,el)=>{el.disabled=true;try{await api('change_password',{token:C.token,old:val('pwO'),new:val('pwN')},true);closeModal();toast('الباسورد اتغيّر')}catch(e){el.disabled=false;toast(e.error||'ما اتغيّرش','err')}},
  logout:()=>{if(Object.keys(C.out).length&&!navigator.onLine){openModal('خروج',`<p>فيه ${Object.keys(C.out).length} تعديل لسه ما اترفعش لأن مفيش نت. هيترفعوا أول ما حد يدخل والنت راجع. تخرج؟</p><div class="row"><button class="btn d" data-act="logoutOk">خروج</button><button class="btn" data-act="close">إلغاء</button></div>`)}else logout()},
  logoutOk:()=>{closeModal();logout()},
- copyLink2:async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('الرابط اتنسخ')}catch{toast('النسخ مش متاح','err')}},
+ copyLink2:async()=>{try{await navigator.clipboard.writeText(mobUrl());toast('الرابط اتنسخ')}catch{toast('النسخ مش متاح','err')}},
  installPWA:async()=>{if(window._bip){window._bip.prompt();window._bip=null;render()}}
 });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip=e;if(mode==='cloud')render()});
@@ -1108,7 +1110,7 @@ async function printDoc(id,size){
  pa.innerHTML=`<style>@page{size:${size==='a4'?'A4':(size==='58'?'58mm':'80mm')+' auto'};margin:${size==='a4'?'12mm':'2mm'}}</style>`+body;
  document.body.classList.add('printing');
  const done=()=>{document.body.classList.remove('printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
- try{window.print();setTimeout(done,1500)}catch{done();toast('الطباعة مش متاحة هنا، هنزّلها كملف تطبعه.');A.downloadDoc({id})}
+ try{window.print();setTimeout(()=>addEventListener('pointerdown',done,{once:true}),800)}catch{done();toast('الطباعة مش متاحة هنا، هنزّلها كملف تطبعه.');A.downloadDoc({id})}
 }
 /* barcode: hardware scanners type fast and press Enter */
 let scanBuf='',scanT=0,scanFirst=0;
