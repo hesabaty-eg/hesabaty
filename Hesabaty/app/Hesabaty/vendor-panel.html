@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم حساباتي — للبائع</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0d1411);--card:light-dark(#fff,#16201b);--ink:light-dark(#13201a,#e7eee9);--mut:light-dark(#5f6d66,#98a9a0);--line:light-dark(#e4e0d6,#26332d);--brand:#0e4a3a;--acc:#d97706;--neg:light-dark(#c2410c,#fb923c);--pos:light-dark(#0f7a3d,#4ade80)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+header{background:var(--brand);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}header b.l{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--acc);font-size:22px}header h1{font-size:22px;margin:0;flex:1}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.btn{min-height:42px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;font-weight:600}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}.btn.d{color:var(--neg);border-color:currentColor;background:transparent}.btn.s{min-height:34px;padding:4px 12px;font-size:14px}
+input,textarea{font:inherit;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start}th{font-size:13px;color:var(--mut)}tr.c{cursor:pointer}tr.c:hover td{background:light-dark(#f6f4ef,#1b2621)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:light-dark(#eee,#222)}.ok{background:light-dark(#e3f5ea,#123222);color:var(--pos)}.bad{background:light-dark(#fde5da,#3b1a0e);color:var(--neg)}
+.code{font:700 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:4px;text-align:center;padding:18px;border:2px dashed var(--acc);border-radius:14px;direction:ltr;user-select:all}
+.mut{color:var(--mut)}.scroll{overflow-x:auto}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#13201a;color:#fff;padding:12px 18px;border-radius:12px}#toast.err{background:#9a3412}
+</style>
+</head>
+<body>
+<header><svg width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><rect width="88" height="88" rx="21" fill="#334155"/><rect x="23" y="13" width="42" height="62" rx="8" fill="#f8fafc"/><rect x="29" y="19" width="30" height="12" rx="3" fill="#0f766e"/><g fill="#cbd5e1"><rect x="29" y="36" width="8" height="8" rx="2"/><rect x="40" y="36" width="8" height="8" rx="2"/><rect x="29" y="48" width="8" height="8" rx="2"/><rect x="40" y="48" width="8" height="8" rx="2"/><rect x="29" y="60" width="8" height="8" rx="2"/><rect x="40" y="60" width="8" height="8" rx="2"/></g><rect x="51" y="36" width="8" height="32" rx="2" fill="#f97316"/></svg>
+<h1>لوحة تحكم Hesabaty — للبائع</h1><button class="btn s" id="out" hidden>قفل اللوحة</button></header>
+<main id="m"><div class="card">بيحمّل…</div></main>
+<div id="toast" hidden></div>
+<script>
+// ===== اكتب هنا بيانات مشروع Supabase بتاعك (نفس اللي في config.js) =====
+const SERVER_URL='https://fcjfpeeonqvhnyjtezld.supabase.co';
+const ANON_KEY='sb_publishable_WQnBWrAf3TSu7NOKh7jdTA_AK1AcEXG';
+// =======================================================================
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d10=t=>t?new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
+let PW='',CUST=[],cur=null,detail=null,lastCode='';
+let tt;const toast=(m,k)=>{const t=$('#toast');t.textContent=m;t.className=k||'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4000)};
+async function api(action,body={}){
+ const r=await fetch(SERVER_URL.replace(/\/$/,'')+'/functions/v1/api',{method:'POST',headers:{'content-type':'application/json',apikey:ANON_KEY,Authorization:'Bearer '+ANON_KEY},body:JSON.stringify({action,vendor_password:PW,...body})});
+ let j;try{j=await r.json()}catch{throw{error:'السيرفر مش بيرد. اتأكد من SERVER_URL و ANON_KEY في أول الملف.'}}
+ if(!j.ok)throw j;return j;
+}
+function login(msg){$('#out').hidden=true;$('#m').innerHTML=`<div class="card" style="max-width:420px;margin:40px auto"><h2>دخول لوحة البائع</h2>${msg?`<p class="chip bad">${esc(msg)}</p>`:''}<form id="lf" class="fg" style="grid-template-columns:1fr"><label>باسورد اللوحة (VENDOR_PASSWORD)<input type="password" id="vp" autofocus></label><button class="btn p">دخول</button></form></div>`;$('#lf').onsubmit=async e=>{e.preventDefault();PW=$('#vp').value;try{await load();}catch(x){login(x.error||'حصلت مشكلة')}}}
+async function load(){const j=await api('vendor_list');CUST=j.customers;$('#out').hidden=false;cur?showCust(cur):list()}
+function list(){cur=null;detail=null;$('#m').innerHTML=`<div class="row sb" style="margin-bottom:12px"><h2 style="margin:0">العملاء (${CUST.length})</h2><button class="btn p" id="nc">+ عميل جديد</button></div>
+<div class="card scroll">${CUST.length?`<table><thead><tr><th>العميل</th><th>الأجهزة</th><th>المستخدمين</th><th>أكواد مش مستخدمة</th><th>آخر ظهور</th><th>الحالة</th></tr></thead><tbody>${CUST.map(c=>`<tr class="c" data-id="${esc(c.id)}"><td><b>${esc(c.name)}</b><div class="mut" style="font-size:13px">${esc(c.phone)}</div></td><td>${c.devices} من ${c.max_devices}</td><td>${c.users}</td><td>${c.open_codes}</td><td>${d10(c.last_seen)}</td><td><span class="chip ${c.active?'ok':'bad'}">${c.active?'شغّال':'موقوف'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="mut">لسه مفيش عملاء. اضغط «عميل جديد».</p>'}</div>`;
+ $('#nc').onclick=()=>form();document.querySelectorAll('tr.c').forEach(r=>r.onclick=()=>showCust(r.dataset.id))}
+function form(c){c=c||{max_devices:1,active:true};$('#m').innerHTML=`<div class="card"><h2>${c.id?'تعديل العميل':'عميل جديد'}</h2><div class="fg"><label>اسم العميل / المحل *<input id="cn" value="${esc(c.name||'')}"></label><label>التليفون<input id="cp" value="${esc(c.phone||'')}"></label><label>عدد الأجهزة المسموح *<input id="cm" type="number" min="1" max="100" value="${esc(c.max_devices)}"></label><label>ملاحظات<input id="cno" value="${esc(c.note||'')}"></label>
+${c.id?`<label style="flex-direction:row;display:flex;gap:8px;align-items:center"><input type="checkbox" id="ca" style="width:20px;min-height:20px" ${c.active?'checked':''}>الترخيص شغّال</label>`:`<label>اسم دخول مدير العميل *<input id="cu" value="admin"></label><label>باسورد مدير العميل *<input id="cw" type="text" autocomplete="off"></label>`}</div>
+<div class="row" style="margin-top:14px"><button class="btn p" id="cs">حفظ</button><button class="btn" id="cb">رجوع</button></div></div>`;
+ $('#cb').onclick=()=>c.id?showCust(c.id):list();
+ $('#cs').onclick=async()=>{try{const j=await api('vendor_customer_save',{customer:{id:c.id,name:$('#cn').value,phone:$('#cp').value,note:$('#cno').value,max_devices:+$('#cm').value,active:c.id?$('#ca').checked:true,admin_username:$('#cu')?.value,admin_password:$('#cw')?.value}});toast('اتحفظ');cur=j.id;await load()}catch(e){toast(e.error||'ما اتحفظش','err')}}}
+async function showCust(id){cur=id;const c=CUST.find(x=>x.id===id);if(!c)return list();try{detail=await api('vendor_devices',{customer_id:id})}catch(e){return toast(e.error,'err')}
+ const open=detail.codes.filter(x=>!x.used_at).length;
+ $('#m').innerHTML=`<div class="row" style="margin-bottom:12px"><button class="btn" id="bk">← كل العملاء</button></div>
+ <div class="card"><div class="row sb"><div><h2 style="margin:0">${esc(c.name)}</h2><div class="mut">${esc(c.phone)} · ${c.devices} من ${c.max_devices} جهاز متفعّل · <span class="chip ${c.active?'ok':'bad'}">${c.active?'شغّال':'موقوف'}</span></div></div><button class="btn" id="ed">تعديل / إيقاف</button></div></div>
+ <div class="card"><h2>تفعيل جهاز جديد</h2><p class="mut">اعمل كود، وادّيه للعميل أو اكتبه بنفسك على الجهاز. الكود بيشتغل مرة واحدة على جهاز واحد.</p>${lastCode?`<div class="code" id="codebox">${esc(lastCode)}</div><div class="row" style="margin-top:10px"><button class="btn s" id="cc">نسخ الكود</button></div>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn a" id="gc" ${c.devices+open>=c.max_devices?'disabled title="وصل لعدد الأجهزة"':''}>اعمل كود تفعيل</button>${open?`<span class="mut">${open} كود لسه ما اتستخدمش</span><button class="btn s d" id="xc">إلغاء الأكواد اللي ما اتستخدمتش</button>`:''}</div>${c.devices+open>=c.max_devices?'<p class="mut">العميل وصل لعدد الأجهزة. زوّد العدد من «تعديل» أو أوقف جهاز قديم.</p>':''}</div>
+ <div class="card"><h2>الأجهزة</h2>${detail.devices.length?`<table><thead><tr><th>الجهاز</th><th>اتفعّل</th><th>آخر ظهور</th><th></th></tr></thead><tbody>${detail.devices.map(d=>`<tr><td><b>${esc(d.name)}</b> ${d.revoked?'<span class="chip bad">موقوف</span>':''}</td><td>${d10(d.activated_at)}</td><td>${d10(d.last_seen)}</td><td><button class="btn s ${d.revoked?'':'d'}" data-dev="${esc(d.id)}" data-rev="${d.revoked?0:1}">${d.revoked?'رجّعه':'إيقاف الجهاز'}</button></td></tr>`).join('')}</tbody></table>`:'<p class="mut">لسه مفيش أجهزة.</p>'}</div>
+ <div class="card"><h2>المستخدمين</h2><p class="mut" style="margin-top:0">${detail.users.map(u=>esc(u.username)+(u.is_admin?' (مدير)':'')+(u.active?'':' — موقوف')).join('، ')||'—'}</p>
+ <h3>نسي باسورد المدير؟</h3><div class="fg"><label>اسم الدخول (سيبه فاضي = أول مدير)<input id="ru"></label><label>الباسورد الجديد<input id="rp" autocomplete="off"></label></div><button class="btn" id="rs" style="margin-top:10px">تغيير باسورد المدير</button></div>`;
+ $('#bk').onclick=()=>{lastCode='';list()};$('#ed').onclick=()=>form(c);
+ $('#gc').onclick=async()=>{try{lastCode=(await api('vendor_code',{customer_id:id})).code;await load()}catch(e){toast(e.error,'err')}};
+ $('#cc')&&($('#cc').onclick=()=>navigator.clipboard.writeText(lastCode).then(()=>toast('اتنسخ')));
+ $('#xc')&&($('#xc').onclick=async()=>{await api('vendor_cancel_codes',{customer_id:id});lastCode='';await load()});
+ document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=async()=>{if(b.dataset.rev==='1'&&!confirmBox(b))return;await api('vendor_device_revoke',{device_id:b.dataset.dev,revoked:b.dataset.rev==='1'});await load()});
+ $('#rs').onclick=async()=>{try{await api('vendor_reset_admin',{customer_id:id,username:$('#ru').value,password:$('#rp').value});toast('الباسورد اتغيّر');$('#rp').value=''}catch(e){toast(e.error,'err')}};
+}
+function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='اضغط تاني للتأكيد';setTimeout(()=>{delete b.dataset.sure;b.textContent='إيقاف الجهاز'},4000);return false}
+$('#out').onclick=()=>{PW='';CUST=[];cur=null;login()};
+if(SERVER_URL.includes('XXXX'))$('#m').innerHTML='<div class="card"><h2>خطوة واحدة</h2><p>افتح الملف ده بـ Notepad واكتب SERVER_URL و ANON_KEY بتوعك في أول السكريبت، واحفظه.</p></div>';else login();
+}
+</script>
+</body>
+</html>
