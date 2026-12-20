@@ -579,7 +579,7 @@ V.settings=()=>{
  <p><b>على ويندوز:</b> افتح البرنامج من تطبيق Claude للكمبيوتر واضغط «تثبيت كبرنامج» — هيبقى ليه أيقونة وشباك لوحده.</p>
  <p><b>على أندرويد:</b> افتح رابط البرنامج من تطبيق Claude أو من Chrome، ومن قائمة ⋮ اختار «إضافة إلى الشاشة الرئيسية».</p>
  <p class="small mut">نفس البيانات بتظهر على كل الأجهزة. عشان حد تاني (زي الكاشير) يشتغل عليه، شاركه من زرار المشاركة فوق بصلاحية «مساهم».</p></div>
-${mode==='cloud'&&can('@admin')?`<div class="card"><h2>النسخ الاحتياطية التلقائية</h2><p class="mut" style="margin-top:0">كل ما حد يفتح البرنامج ويدخل، بتتعمل نسخة على السيرفر لو فيه تغييرات (بيتحفظ آخر 30 نسخة)، ونسخة على الجهاز نفسه.</p>
+${mode==='cloud'&&can('@admin')?wooCard():''}${mode==='cloud'&&can('@admin')?`<div class="card"><h2>النسخ الاحتياطية التلقائية</h2><p class="mut" style="margin-top:0">كل ما حد يفتح البرنامج ويدخل، بتتعمل نسخة على السيرفر لو فيه تغييرات (بيتحفظ آخر 30 نسخة)، ونسخة على الجهاز نفسه.</p>
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-act="setFileBk"${prefs().fileBackup?' checked':''}>كمان نزّل ملف نسخة على الجهاز ده كل ما البرنامج يفتح</label>
  ${BK?`<div class="list sec">${BK.map(b=>{const t=new Date(b.created_at);return`<div class="li" style="cursor:default"><span class="grow">${fdate(ymd(t))} ${pad(t.getHours())}:${pad(t.getMinutes())} <span class="small mut">· ${esc(b.by_user)} · ${b.rows} سجل</span></span><button class="btn s" data-act="bkDown" data-id="${b.id}">تنزيل</button><button class="btn s" data-act="bkRestoreAsk" data-id="${b.id}">استرجاع</button></div>`}).join('')||'<p class="mut">لسه مفيش نسخ.</p>'}</div>`:'<button class="btn sec" data-act="bkList">عرض النسخ المحفوظة</button>'}</div>`:''}
  <div class="card"><h2>نسخة احتياطية</h2><p class="mut" style="margin-top:0">نزّل كل البيانات في ملف، وتقدر ترجّعها في أي وقت.</p><div class="row"><button class="btn" data-act="backup">تنزيل نسخة احتياطية</button><label class="btn">استرجاع من ملف<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
@@ -1058,7 +1058,24 @@ function userForm(id){
  <div class="row sec"><button class="btn p" data-act="userSave" data-id="${esc(id||'')}">حفظ</button>${id&&id!==C.user.id?`<button class="btn d" data-act="userDel" data-id="${esc(id)}">حذف المستخدم</button>`:''}</div>`,true);
  $('#uA').onchange=e=>{$('#uPerms').hidden=e.target.checked};
 }
-let AUD=null,BK=null;
+let AUD=null,BK=null,WOO=null,WOOKEY='';
+const PLUGIN_URL='https://hesabaty-eg.github.io/hesabaty/Hesabaty/app/hesabaty-woocommerce.zip';
+function wooCard(){
+ if(!WOO&&!wooCard.l){wooCard.l=1;setTimeout(()=>A.wooLoad&&A.wooLoad(),0)}
+ const st=WOO?(WOO.enabled?`<span class="chip ok">متربط</span>`:`<span class="chip">مش متربط</span>`):'';
+ const last=WOO&&WOO.last?(()=>{const t=new Date(WOO.last);return fdate(ymd(t))+' '+pad(t.getHours())+':'+pad(t.getMinutes())})():'—';
+ return`<div class="card"><div class="row sb"><h2 style="margin:0">ربط متجر WooCommerce (ووردبريس)</h2>${st}</div>
+ <p class="mut">طلبات المتجر بتتسجّل فواتير بيع هنا لوحدها، والمخزون بيتحدّث في المتجر من البرنامج كل ربع ساعة. المنتج بيتربط بالصنف عن طريق <b>SKU = الباركود</b>.</p>
+ ${WOO&&WOO.enabled?`<div class="small mut" style="margin-bottom:8px">آخر اتصال من المتجر: ${esc(last)} · طلبات اتسجّلت: ${WOO.orders}</div>`:''}
+ ${WOOKEY?`<div class="card" style="background:#ecfdf5;border-color:#6ee7b7;margin:8px 0"><b>مفتاح الربط (انسخه دلوقتي — مش هيظهر تاني):</b><div class="row" style="margin-top:8px;gap:8px"><input readonly value="${esc(WOOKEY)}" dir="ltr" style="flex:1;font-family:monospace" onclick="this.select()"><button class="btn p" data-act="wooCopy">نسخ</button></div></div>`:''}
+ <ol class="small" style="line-height:2;padding-right:20px;margin:8px 0">
+  <li>نزّل إضافة ووردبريس: <a href="${PLUGIN_URL}" target="_blank" rel="noopener" download>hesabaty-woocommerce.zip</a></li>
+  <li>في لوحة ووردبريس: «إضافات» ← «أضف جديد» ← «رفع إضافة» ← اختار الملف ← «تفعيل».</li>
+  <li>دوس «إنشاء مفتاح ربط» هنا، وانسخه وحطّه في ووردبريس: «WooCommerce» ← «حساباتي».</li>
+  <li>اكتب لكل منتج في المتجر <b>SKU</b> هو نفس باركود الصنف هنا. أو من صفحة الإضافة دوس «ابعت منتجات المتجر للبرنامج».</li>
+ </ol>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn p" data-act="wooKey">${WOO&&WOO.enabled?'مفتاح جديد (القديم هيبطل)':'إنشاء مفتاح ربط'}</button>${WOO&&WOO.enabled?`<button class="btn s" data-act="wooOff">إلغاء الربط</button>`:''}</div></div>`;
+}
 V.audit=()=>{
  if(!navigator.onLine)return'<div class="card empty">سجل العمليات محتاج نت.</div>';
  if(!AUD){api('audit_list',{token:C.token,limit:300}).then(j=>{AUD=j.rows;render()}).catch(()=>{});return'<div class="empty">بيحمّل…</div>'}
@@ -1076,6 +1093,10 @@ Object.assign(A,{
  userDelOk:async d=>{try{await api('user_delete',{token:C.token,id:d.id},true);closeModal();USERS=null;render();toast('اتحذف')}catch(e){toast(e.error||'ما اتحذفش','err')}},
  audReload:()=>{AUD=null;render()},
  userUnbind:async d=>{try{await api('user_unbind',{token:C.token,id:d.id},true);USERS=null;render();toast('اتفك الربط — أول جهاز يدخل منه هيترابط بيه')}catch(e){toast(e.error||'ما اتفكش','err')}},
+ wooLoad:async()=>{try{const j=await api('woo_status',{token:C.token},true);WOO=j;if(route()==='settings')render()}catch(e){WOO={enabled:false,orders:0}}},
+ wooKey:async()=>{if(WOO&&WOO.enabled&&!confirm('المفتاح القديم هيبطل، ولازم تحط الجديد في ووردبريس. تكمّل؟'))return;try{const j=await api('woo_key',{token:C.token},true);WOOKEY=j.key;WOO={...(WOO||{orders:0}),enabled:true};render();toast('اتعمل مفتاح الربط')}catch(e){toast(e.error||'مش متاح','err')}},
+ wooCopy:async()=>{try{await navigator.clipboard.writeText(WOOKEY);toast('اتنسخ')}catch{toast('انسخه بإيدك','err')}},
+ wooOff:async()=>{if(!confirm('المتجر هيبطل يبعت طلبات ويحدّث المخزون. تكمّل؟'))return;try{await api('woo_key',{token:C.token,off:true},true);WOO={...WOO,enabled:false};WOOKEY='';render();toast('اتلغى الربط')}catch(e){toast(e.error||'مش متاح','err')}},
  bkList:async()=>{try{const j=await api('backup_list',{token:C.token},true);BK=j.rows;render()}catch(e){toast(e.error||'مش متاح','err')}},
  bkDown:async d=>{try{const j=await api('backup_get',{token:C.token,id:+d.id},true);const data={};COLS.forEach(c=>data[c]={});data.settings={};for(const r of j.data){if(r.col==='meta'){if(r.id==='settings')data.settings=r.data}else if(data[r.col])data[r.col][r.id]={...r.data,id:r.id}}await saveFile('hesabaty-backup-'+String(j.at).slice(0,10)+'.json',JSON.stringify({app:'hesabaty',v:1,at:Date.now(),data}))}catch(e){toast(e.error||'ما اتنزلتش','err')}},
  bkRestoreAsk:d=>openModal('استرجاع نسخة',`<p>كل السجلات اللي في النسخة دي هترجع زي ما كانت وقتها (وأي حاجة اتضافت بعدها هتفضل موجودة). متأكد؟</p><div class="row"><button class="btn p" data-act="bkRestore" data-id="${esc(d.id)}">استرجاع</button><button class="btn" data-act="close">إلغاء</button></div>`),
