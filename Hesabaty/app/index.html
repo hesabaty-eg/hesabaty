@@ -908,6 +908,7 @@ async function api(action,body={},quiet){
 function handleAuthErr(j){
  if(j.code==='revoked'||j.code==='device'){KV.del('device');SS.del('session');C.dev=null;C.token='';showGate('activate',j.error);}
  else if(j.code==='inactive'){showGate('blocked',j.error)}
+ else if(j.code==='trial_over'){C.trialOver=true;showGate('trial_over')}
  else if(j.code==='auth'){C.token='';SS.del('session');showGate('login',j.error)}
 }
 function applyRows(){
@@ -951,7 +952,9 @@ function realtime(){
 function gateHTML(kind,msg){
  const name=esc(C.customer?.name||'');
  const head=`<div class="logo" style="justify-content:center;padding-bottom:6px"><span class="mk big">${$('#mk1')?.innerHTML||''}</span><div><strong class="brand" style="color:var(--ink);font-size:30px">Hesabaty</strong><small class="mut">${name||'محاسبة ومخزون للمحلات'}</small></div></div>${msg?`<p class="chip bad" style="display:block;text-align:center;padding:8px">${esc(msg)}</p>`:''}`;
- if(kind==='activate')return head+`<h2>تفعيل البرنامج على الجهاز ده</h2><p class="mut">اكتب كود التفعيل اللي معاك من صاحب البرنامج. كل كود بيشتغل على جهاز واحد بس.</p><form id="gForm" class="grid"><label class="f">كود التفعيل<input id="gCode" value="${esc(C.urlCode||'')}" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-align:center;letter-spacing:3px;font-weight:700" dir="ltr"></label><label class="f">اسم الجهاز<input id="gDev" placeholder="مثلًا: كاشير 1، لاب المدير"></label><button class="btn p">تفعيل</button></form>`;
+ if(kind==='activate')return head+`<h2>تفعيل البرنامج على الجهاز ده</h2><p class="mut">اكتب كود التفعيل اللي معاك من صاحب البرنامج. كل كود بيشتغل على جهاز واحد بس.</p><form id="gForm" class="grid"><label class="f">كود التفعيل<input id="gCode" value="${esc(C.urlCode||'')}" placeholder="XXXX-XXXX-XXXX" autocomplete="off" style="text-align:center;letter-spacing:3px;font-weight:700" dir="ltr"></label><label class="f">اسم الجهاز<input id="gDev" placeholder="مثلًا: كاشير 1، لاب المدير"></label><button class="btn p">تفعيل</button></form><div style="text-align:center;margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><div class="small mut" style="margin-bottom:8px">لسه ما اشترتش؟</div><button type="button" class="btn a" data-gate="trial" style="width:100%">جرّب البرنامج 5 أيام مجانًا</button></div>`;
+ if(kind==='trial')return head+`<h2>نسخة تجريبية مجانية — 5 أيام</h2><p class="mut">كل مميزات البرنامج مفتوحة. ولو اشتريت بعد التجربة، بياناتك كلها بتفضل زي ما هي.</p><form id="gForm" class="grid"><label class="f">اسم المحل<input id="tShop" autocomplete="organization"></label><label class="f">رقم الموبايل<input id="tPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel"></label><label class="f">اعمل باسورد للدخول (4 حروف أو أرقام على الأقل)<input id="tPass" type="password" autocomplete="new-password" autocapitalize="off"></label><button class="btn p">ابدأ التجربة</button><button type="button" class="btn" data-gate="activate">معايا كود تفعيل</button></form>`;
+ if(kind==='trial_over')return head+`<h2>الفترة التجريبية خلصت</h2><p class="mut" style="line-height:1.9">شكرًا إنك جرّبت «حساباتي» 🙏<br>عشان تكمّل، وكل بياناتك زي ما هي، كلّم صاحب البرنامج.</p><a class="btn p" style="width:100%;text-decoration:none;justify-content:center;display:flex" href="https://wa.me/201555080638?text=${encodeURIComponent('عايز أشتري برنامج حساباتي — '+(C.customer?.name||''))}" target="_blank" rel="noopener">واتساب 01555080638</a><button class="btn" data-gate="retry" style="width:100%;margin-top:8px">اشتريت — حاول تاني</button>`;
  if(kind==='login'){const us=C.devUsers||[];return head+`<h2>تسجيل الدخول</h2><form id="gForm" class="grid">${us.length?`<div class="small mut">اختار اسمك</div><div class="ulist">${us.map(u=>`<button type="button" class="ubtn${C.pick===u.username?' on':''}" data-user="${esc(u.username)}"><b>${esc((u.display_name||u.username).trim()[0]||'؟')}</b><span>${esc(u.display_name||u.username)}${u.is_admin?' <small class="mut">مدير</small>':''}</span></button>`).join('')}</div><input id="gUser" type="hidden" value="${esc(C.pick||'')}">`:`${C.devUsers&&!C.devUsers.length?'<div class="card" style="background:#fff7ed;border-color:#fdba74;margin:0"><b>مفيش مستخدم متاح للجهاز ده</b><div class="small" style="margin-top:6px;line-height:1.8">كل المستخدمين مربوطين بأجهزة تانية (كل مستخدم على جهاز واحد). خلّي المدير يفتح «المستخدمين والصلاحيات» على جهازه ويعمل مستخدم جديد للجهاز ده، أو يدوس «فك ربط الجهاز» لمستخدم موجود. وبعدين افتح البرنامج تاني هنا.</div></div>':''}<label class="f">اسم المستخدم<input id="gUser" autocomplete="username" autocapitalize="off" autocorrect="off"></label>`}<label class="f">الباسورد<input id="gPass" type="password" autocomplete="current-password" autocapitalize="off"></label><button class="btn p">دخول</button></form>${navigator.onLine?'':'<p class="small mut">مفيش نت دلوقتي: تقدر تدخل بمستخدم دخل قبل كده على الجهاز ده.</p>'}`}
  if(kind==='blocked')return head+`<h2>البرنامج موقوف</h2><p class="mut">كلّم صاحب البرنامج.</p><button class="btn" data-gate="retry">حاول تاني</button>`;
  return head+'<p class="mut">بيحمّل…</p>';
@@ -963,6 +966,7 @@ function showGate(kind,msg){
  g.querySelectorAll('[data-user]').forEach(b=>b.onclick=()=>{C.pick=b.dataset.user;showGate('login',msg)});
  if(kind==='login'&&!C.usersLoaded)loadDevUsers(msg);
  g.querySelector('[data-gate=retry]')?.addEventListener('click',()=>location.reload());
+ g.querySelectorAll('[data-gate=trial],[data-gate=activate]').forEach(b=>b.onclick=()=>showGate(b.dataset.gate));
 }
 const hideGate=()=>$('#gate')?.remove();
 async function loadDevUsers(msg){
@@ -975,6 +979,14 @@ async function pwVerifier(pw,salt){const k=await crypto.subtle.importKey('raw',n
 async function gateSubmit(kind,f){
  const btn=f.querySelector('button');btn.disabled=true;
  try{
+  if(kind==='trial'){
+   if(!navigator.onLine)throw{error:'بداية التجربة محتاجة نت.'};
+   const pw=val('tPass');
+   const j=await api('trial_start',{shop:val('tShop'),phone:val('tPhone'),password:pw,device_name:/Mobi|Android/i.test(navigator.userAgent)?'موبايل':'كمبيوتر'},true);
+   C.dev={device_id:j.device_id,device_secret:j.device_secret,customer_id_hint:j.device_id};C.customer=j.customer;C.usersLoaded=true;C.devUsers=null;C.pick='admin';
+   await KV.set('device',{...C.dev,customer:j.customer});
+   showGate('login');const u=$('#gUser');if(u)u.value='admin';$('#gPass').value=pw;return gateSubmit('login',$('#gForm'));
+  }
   if(kind==='activate'){
    if(!navigator.onLine)throw{error:'التفعيل محتاج نت.'};
    const j=await api('activate',{code:val('gCode'),device_name:val('gDev').trim()||'جهاز'},true);
@@ -986,7 +998,7 @@ async function gateSubmit(kind,f){
    if(navigator.onLine){
     try{
      const j=await api('login',{device_id:C.dev.device_id,device_secret:C.dev.device_secret,username:u,password:p},true);
-     C.token=j.token;C.user=j.user;C.customer=j.customer;C.offlineUser=false;
+     C.token=j.token;C.user=j.user;C.customer=j.customer;C.offlineUser=false;await KV.set('device',{...C.dev,customer:j.customer});
      const salt=crypto.getRandomValues(new Uint32Array(2)).join('-');
      const offl=(await KV.get('offline'))||{};offl[u.toLowerCase()]={salt,h:await pwVerifier(p,salt),user:j.user};await KV.set('offline',offl);
      SS.set('session',{token:C.token,user:C.user,customer:C.customer});
@@ -997,26 +1009,37 @@ async function gateSubmit(kind,f){
    if(!o||(await pwVerifier(p,o.salt))!==o.h)throw{error:navigator.onLine?'اسم المستخدم أو الباسورد غلط.':'مفيش نت، والمستخدم ده ما دخلش قبل كده على الجهاز ده أو الباسورد غلط.'};
    C.user=o.user;C.offlineUser=true;SS.set('session',{token:'',user:C.user,customer:C.customer});return startApp();
   }
- }catch(e){const err=e?.error||'حصلت مشكلة، جرّب تاني.';showGate(kind,err)}
+ }catch(e){if(e?.code==='trial_over')return showGate('trial_over');const err=e?.error||'حصلت مشكلة، جرّب تاني.';showGate(kind,err)}
+}
+function trialLeft(){const t=C.customer?.trial_until;if(!t)return null;return (new Date(t)-Date.now())/864e5}
+function trialBar(){
+ let b=$('#trialBar');const d=trialLeft();
+ if(d==null){b?.remove();return}
+ if(d<=0){showGate('trial_over');return true}
+ if(!b){b=document.createElement('a');b.id='trialBar';b.target='_blank';b.rel='noopener';b.style.cssText='position:fixed;bottom:12px;left:12px;z-index:60;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px #0002';document.body.append(b)}
+ const n=Math.ceil(d);b.href='https://wa.me/201555080638?text='+encodeURIComponent('عايز أشتري برنامج حساباتي — '+(C.customer?.name||''));
+ b.textContent='نسخة تجريبية — باقي '+n+(n===1?' يوم':n<=10?' أيام':' يوم')+' · اشتري واتساب';
 }
 let started=false;
 async function startApp(){
+ if(trialBar())return;
  hideGate();
  if(!can(NAV_PERM[route()]))location.hash=NAV.find(n=>can(NAV_PERM[n[0]]))?.[0]||'mobile';
  bump();
  if(started){pull();flush();return}
  started=true;
  pull().then(flush).then(autoBackup);realtime();
- setInterval(()=>{pull();flush()},45000);
+ setInterval(()=>{if(trialBar())return;pull();flush()},45000);
  addEventListener('online',()=>{syncState();if(!C.token&&C.offlineUser)showGate('login','النت رجع — سجّل دخول عشان التعديلات تترفع.');else{pull();flush()}});
  addEventListener('offline',syncState);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();flush()}});
 }
 async function cloudInit(){
  mode='cloud';showGate('loading');
- try{const u=new URL(location.href);const c=u.searchParams.get('code');if(c){C.urlCode=c;u.searchParams.delete('code');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch{}
+ let wantTrial=false;
+ try{const u=new URL(location.href);const c=u.searchParams.get('code');wantTrial=u.searchParams.has('trial');if(c||wantTrial){if(c)C.urlCode=c;u.searchParams.delete('code');u.searchParams.delete('trial');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch{}
  const dev=await KV.get('device').catch(()=>null);
- if(!dev){showGate('activate');return}
+ if(!dev){showGate(wantTrial&&!C.urlCode?'trial':'activate');return}
  C.dev=dev;C.customer=dev.customer;
  const cache=await KV.get('cache:'+dev.customer_id_hint).catch(()=>null);if(cache){C.rows=cache.rows||{};C.seq=cache.seq||0}
  C.out=(await KV.get('out').catch(()=>null))||{};C.opv=Object.values(C.out).reduce((m,o)=>Math.max(m,o.v||0),0);
