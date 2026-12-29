@@ -345,7 +345,7 @@ let ED=null;
 
 function render(){
  const v=route();
- $('#nav').innerHTML=NAV.filter(([k])=>can(NAV_PERM[k])).map(([k,n])=>`<button class="nav${k===v?' on':''}" data-go="${k}">${ic(k)}<span>${n}</span></button>`).join('');
+ $('#nav').innerHTML=NAV.filter(([k])=>can(NAV_PERM[k])&&(k!=='hr'||feat('hr'))).map(([k,n])=>`<button class="nav${k===v?' on':''}" data-go="${k}">${ic(k)}<span>${n}</span></button>`).join('');
  $('#title').textContent=NAV.find(n=>n[0]===v)[1];
  const t=today();$('#today').textContent=dayName(t)+'، '+fdate(t);
  const cn=S.settings.name||'حساباتي';$('#coName').textContent=cn;
@@ -594,7 +594,10 @@ function hrCalc(m){
   return{empId:e.id,name:e.name,payType:e.payType||'monthly',salary:sal,days:st,base,absDed,lateDed,bonus,ded,gross,adv,net:r2(gross-adv)};
  });
 }
+const feat=k=>mode!=='cloud'||C.customer?.features?.[k]!==false;
+const featLocked=(t)=>`<div class="card empty" style="padding:40px"><div style="font-size:46px">🔒</div><h2>${t} مش مفعّلة في نسختك</h2><p class="mut">عشان تفعّلها كلّم صاحب البرنامج واتساب 01555080638.</p></div>`;
 V.hr=()=>{
+ if(!feat('hr'))return featLocked('ميزة الموظفين والمرتبات');
  const t=UI.hrTab||'emp';
  const tabs=`<div class="tabs">${[['emp','👥 الموظفين'],['att','🕘 الحضور والانصراف'],['tx','💵 السلف والمكافآت والخصومات'],['pay','🧾 المرتبات']].map(([k,n])=>pill(t===k,'hrTab',n,`data-k="${k}"`)).join('')}</div>`;
  return tabs+(t==='att'?hrAtt():t==='tx'?hrTx():t==='pay'?hrPay():hrEmp());
@@ -1400,10 +1403,11 @@ function userForm(id){
 let AUD=null,BK=null,WOO=null,WOOKEY='';
 const PLUGIN_URL='https://hesabaty-eg.github.io/hesabaty/Hesabaty/app/hesabaty-woocommerce.zip';
 function wooCard(){
+ if(!feat('woo'))return`<div class="card"><h2 style="margin:0">ربط متجر WordPress</h2><p class="mut">🔒 الميزة دي مش مفعّلة في نسختك. عشان تفعّلها كلّم صاحب البرنامج واتساب 01555080638.</p></div>`;
  if(!WOO&&!wooCard.l){wooCard.l=1;setTimeout(()=>A.wooLoad&&A.wooLoad(),0)}
  const st=WOO?(WOO.enabled?`<span class="chip ok">متربط</span>`:`<span class="chip">مش متربط</span>`):'';
  const last=WOO&&WOO.last?(()=>{const t=new Date(WOO.last);return fdate(ymd(t))+' '+pad(t.getHours())+':'+pad(t.getMinutes())})():'—';
- return`<div class="card"><div class="row sb"><h2 style="margin:0">ربط متجر WooCommerce (ووردبريس)</h2>${st}</div>
+ return`<div class="card"><div class="row sb"><h2 style="margin:0">ربط متجر WordPress (WooCommerce)</h2>${st}</div>
  <p class="mut">طلبات المتجر بتتسجّل فواتير بيع هنا لوحدها، والمخزون بيتحدّث في المتجر من البرنامج كل ربع ساعة. المنتج بيتربط بالصنف عن طريق <b>SKU = الباركود</b>.</p>
  ${WOO&&WOO.enabled?`<div class="small mut" style="margin-bottom:8px">آخر اتصال من المتجر: ${esc(last)} · طلبات اتسجّلت: ${WOO.orders}</div>`:''}
  ${WOOKEY?`<div class="card" style="background:#ecfdf5;border-color:#6ee7b7;margin:8px 0"><b>مفتاح الربط (انسخه دلوقتي — مش هيظهر تاني):</b><div class="row" style="margin-top:8px;gap:8px"><input readonly value="${esc(WOOKEY)}" dir="ltr" style="flex:1;font-family:monospace" onclick="this.select()"><button class="btn p" data-act="wooCopy">نسخ</button></div></div>`:''}
