@@ -994,10 +994,6 @@ V.settings=()=>{
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pAuto"${prefs().auto?' checked':''}>اطبع فاتورة البيع تلقائي بعد الحفظ</label>
  <label class="f sec">جملة في آخر الفاتورة<input id="sFoot" value="${esc(s.invFooter||'')}" placeholder="شكرًا لزيارتكم — البضاعة المباعة ترد خلال 14 يوم"></label>
  <button class="btn p sec" data-act="saveFoot">حفظ</button></div>
- <div class="card"><h2>الأبلكيشن على أجهزتك</h2><div id="installCard" class="sec" style="margin-top:0"></div>
- <p><b>على ويندوز:</b> افتح البرنامج من تطبيق Claude للكمبيوتر واضغط «تثبيت كبرنامج» — هيبقى ليه أيقونة وشباك لوحده.</p>
- <p><b>على أندرويد:</b> افتح رابط البرنامج من تطبيق Claude أو من Chrome، ومن قائمة ⋮ اختار «إضافة إلى الشاشة الرئيسية».</p>
- <p class="small mut">نفس البيانات بتظهر على كل الأجهزة. عشان حد تاني (زي الكاشير) يشتغل عليه، شاركه من زرار المشاركة فوق بصلاحية «مساهم».</p></div>
 ${mode==='cloud'&&can('@admin')?wooCard():''}${mode==='cloud'&&can('@admin')?`<div class="card"><h2>النسخ الاحتياطية التلقائية</h2><p class="mut" style="margin-top:0">كل ما حد يفتح البرنامج ويدخل، بتتعمل نسخة على السيرفر لو فيه تغييرات (بيتحفظ آخر 30 نسخة)، ونسخة على الجهاز نفسه.</p>
  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-act="setFileBk"${prefs().fileBackup?' checked':''}>كمان نزّل ملف نسخة على الجهاز ده كل ما البرنامج يفتح</label>
  ${BK?`<div class="list sec">${BK.map(b=>{const t=new Date(b.created_at);return`<div class="li" style="cursor:default"><span class="grow">${fdate(ymd(t))} ${pad(t.getHours())}:${pad(t.getMinutes())} <span class="small mut">· ${esc(b.by_user)} · ${b.rows} سجل</span></span><button class="btn s" data-act="bkDown" data-id="${b.id}">تنزيل</button><button class="btn s" data-act="bkRestoreAsk" data-id="${b.id}">استرجاع</button></div>`}).join('')||'<p class="mut">لسه مفيش نسخ.</p>'}</div>`:'<button class="btn sec" data-act="bkList">عرض النسخ المحفوظة</button>'}</div>`:''}
